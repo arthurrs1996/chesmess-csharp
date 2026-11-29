@@ -6,49 +6,24 @@ namespace ChessMess.Services;
 
 internal sealed class TournamentStore
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true,
-        PropertyNameCaseInsensitive = true
-    };
-
     private readonly TournamentState state;
 
     public TournamentStore(TournamentState state) => this.state = state;
 
-    public void Save(string path)
-    {
-        var data = new
-        {
-            clubs = state.Clubs.Select(club => new { id = club.Id, name = club.Name }),
-            participants = state.Participants.Select(participant => new
-            {
-                id = participant.Id,
-                name = participant.Name,
-                clubId = participant.ClubId,
-                age = participant.Age,
-                category = participant.Category.ToString(),
-                number = participant.Number
-            }),
-            results = state.RoundResults.Select(result => new { round = result.Round, participantId = result.ParticipantId, score = result.Score }),
-            games = state.RoundGames.Select(game => new
-            {
-                round = game.Round,
-                tableNumber = game.TableNumber,
-                participantOneId = game.ParticipantOneId,
-                participantTwoId = game.ParticipantTwoId,
-                scoreOne = game.ScoreOne,
-                scoreTwo = game.ScoreTwo
-            })
-        };
-        File.WriteAllText(path, JsonSerializer.Serialize(data, JsonOptions));
-    }
+    public void Save(string path) => SqliteTournamentDatabase.Write(path, state);
 
     public void Load(string path)
     {
         if (!File.Exists(path))
         {
             state.Replace(new(), new(), new(), new());
+            return;
+        }
+
+        if (SqliteTournamentDatabase.IsDatabase(path))
+        {
+            var snapshot = SqliteTournamentDatabase.Read(path);
+            state.Replace(snapshot.Clubs, snapshot.Participants, snapshot.Results, snapshot.Games);
             return;
         }
 

@@ -1,3 +1,4 @@
+using System.Text;
 using ChessMess.Models;
 using ChessMess.Services;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -11,8 +12,14 @@ public sealed class PersistenceTests
     private const string NumericCategoryJson = "{\"clubs\":[{\"id\":1,\"name\":\"Club\"}],\"participants\":[{\"id\":1,\"name\":\"Alice\",\"clubId\":1,\"category\":2,\"number\":7}],\"results\":[],\"games\":[]}";
 
     [TestMethod]
-    public void Save_WritesJson() =>
-        WithSavedTournament(path => Assert.IsTrue(File.ReadAllText(path).TrimStart().StartsWith('{')));
+    public void Save_WritesSqliteDatabase() =>
+        WithSavedTournament(path =>
+        {
+            var header = new byte[15];
+            using var stream = File.OpenRead(path);
+            Assert.AreEqual(header.Length, stream.Read(header, 0, header.Length));
+            Assert.AreEqual("SQLite format 3", Encoding.ASCII.GetString(header));
+        });
 
     [TestMethod]
     public void Load_RestoresClubCount() =>
@@ -31,8 +38,82 @@ public sealed class PersistenceTests
         WithSavedTournament(path => Assert.AreEqual(6, Load(path).GetRoundGames(1).Count));
 
     [TestMethod]
-    public void Save_StoresCategoryAsString() =>
-        WithSavedTournament(path => Assert.IsTrue(File.ReadAllText(path).Contains("\"category\": \"A\"")));
+    public void Load_RestoresCategoryFromAge() =>
+        WithSavedTournament(path => Assert.AreEqual(Category.A, Load(path).Participants[0].Category));
+
+    [TestMethod]
+    public void Load_RestoresRecordedAndOpenGames() =>
+        WithSavedTournament(path =>
+        {
+            var games = Load(path).GetRoundGames(1);
+            var recorded = games.Single(game => game.ParticipantOneId == 1 && game.ParticipantTwoId == 2);
+            var open = games.Single(game => game.ParticipantOneId == 3 && game.ParticipantTwoId == 4);
+            Assert.AreEqual(1, recorded.ScoreOne);
+            Assert.AreEqual(0, recorded.ScoreTwo);
+            Assert.IsFalse(open.IsComplete);
+        });
+
+    [TestMethod]
+    public void Load_RestoresByeGame()
+    {
+        var path = TempPath(".db");
+        try
+        {
+            var service = TournamentSamples.NinePlayers();
+            service.GenerateRound(1);
+            var bye = service.GetRoundGames(1).Single(game => game.ParticipantOneId == 1 && game.ParticipantTwoId < 0);
+            service.SaveToFile(path);
+            var loaded = Load(path).GetRoundGames(1).Single(game => game.ParticipantOneId == 1 && game.ParticipantTwoId < 0);
+            Assert.AreEqual(bye.ParticipantTwoId, loaded.ParticipantTwoId);
+            Assert.AreEqual(bye.ScoreOne, loaded.ScoreOne);
+            Assert.AreEqual(bye.ScoreTwo, loaded.ScoreTwo);
+        }
+        finally
+        {
+            Delete(path);
+        }
+    }
+
+    [TestMethod]
+    public void Save_ReplacesPreviousDatabase()
+    {
+        var path = TempPath(".db");
+        try
+        {
+            TournamentSamples.FourPlayersWithTwoResults().SaveToFile(path);
+            TournamentSamples.ClubTie().SaveToFile(path);
+            var loaded = Load(path);
+            Assert.AreEqual(2, loaded.ClubCount);
+            Assert.AreEqual("North", loaded.Clubs[0].Name);
+            Assert.AreEqual(3, loaded.ParticipantCount);
+        }
+        finally
+        {
+            Delete(path);
+        }
+    }
+
+    [TestMethod]
+    public void LegacyFile_RoundTripsThroughDatabase()
+    {
+        var source = TempPath(".txt");
+        var database = TempPath(".db");
+        try
+        {
+            File.WriteAllText(source, LegacyText);
+            var imported = Load(source);
+            imported.SaveToFile(database);
+            var loaded = Load(database);
+            Assert.AreEqual("Club;Name", loaded.Clubs[0].Name);
+            Assert.AreEqual(15, loaded.Participants[0].Age);
+            Assert.AreEqual(2.0, loaded.GetTotalScore(1));
+        }
+        finally
+        {
+            Delete(source);
+            Delete(database);
+        }
+    }
 
     [TestMethod]
     public void LegacyFile_LoadsClub() =>
@@ -85,7 +166,7 @@ public sealed class PersistenceTests
 
     private static void WithSavedTournament(Action<string> assert)
     {
-        var path = TempPath(".json");
+        var path = TempPath(".db");
         try
         {
             TournamentSamples.FourPlayersWithTwoResults().SaveToFile(path);

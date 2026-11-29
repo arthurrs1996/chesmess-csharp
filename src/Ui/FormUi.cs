@@ -89,7 +89,7 @@ internal static class FormUi
         MessageBox.Show(owner, """
             AAN DE SLAG
             1. Voeg clubs toe en registreer deelnemers. De categorie volgt automatisch uit de leeftijd.
-            2. Sla regelmatig op; JSON en legacy tekstbestanden kunnen worden geladen.
+            2. Sla regelmatig op. Het toernooi wordt bewaard als SQLite-bestand (.db). Oudere JSON- en tekstbestanden kunnen nog worden geladen.
 
             LEEFTIJDSCATEGORIEËN
             A: 17-18 · B: 15-16 · C: 13-14 · D: 11-12 · E: jonger dan 11. Leeftijd boven 18 wordt niet geaccepteerd.

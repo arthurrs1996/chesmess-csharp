@@ -10,6 +10,7 @@ public sealed class MainForm : Form
     private readonly Label status = new() { AutoSize = true, ForeColor = Color.DimGray, Padding = new Padding(3, 10, 3, 5) };
     private readonly Label roundStatus = new() { AutoSize = true, ForeColor = Color.DimGray };
     private readonly Button nextRound = new() { AutoSize = true, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+    private string? currentPath;
 
     public MainForm()
     {
@@ -32,7 +33,54 @@ public sealed class MainForm : Form
             body.SplitterDistance = 270;
             FormUi.FitActions(actions);
         };
+        string? loadedFrom = TryLoadDefault();
         RefreshData();
+        if (loadedFrom is not null)
+            status.Text = "Gegevens geladen uit " + loadedFrom;
+    }
+
+    private string? TryLoadDefault()
+    {
+        string database = TournamentService.DefaultDatabasePath;
+        if (File.Exists(database))
+            return LoadPath(database, remember: true);
+
+        foreach (var name in new[] { "chessmess-data.json", "chessmess-data.txt" })
+        {
+            string legacy = Path.Combine(AppContext.BaseDirectory, name);
+            if (!File.Exists(legacy) || LoadPath(legacy, remember: false) is null)
+                continue;
+
+            try
+            {
+                service.SaveToFile(database);
+                currentPath = database;
+                return database;
+            }
+            catch (Exception ex)
+            {
+                FormUi.ShowError(this, "Opslaan mislukt: " + ex.Message);
+                return legacy;
+            }
+        }
+
+        return null;
+    }
+
+    private string? LoadPath(string path, bool remember)
+    {
+        try
+        {
+            service.LoadFromFile(path);
+            if (remember)
+                currentPath = path;
+            return path;
+        }
+        catch (Exception ex)
+        {
+            FormUi.ShowError(this, "Laden mislukt: " + ex.Message);
+            return null;
+        }
     }
 
     private MenuStrip CreateMenu()
@@ -251,8 +299,9 @@ public sealed class MainForm : Form
     {
         using var dialog = new SaveFileDialog
         {
-            Filter = "Chess Mess JSON (*.json)|*.json|Alle bestanden (*.*)|*.*",
-            FileName = "chessmess-data.json"
+            Filter = "Chess Mess database (*.db)|*.db|Alle bestanden (*.*)|*.*",
+            FileName = currentPath is null ? TournamentService.DatabaseFileName : Path.GetFileName(currentPath),
+            InitialDirectory = currentPath is null ? AppContext.BaseDirectory : Path.GetDirectoryName(currentPath)
         };
         if (dialog.ShowDialog(this) != DialogResult.OK)
             return;
@@ -260,6 +309,7 @@ public sealed class MainForm : Form
         try
         {
             service.SaveToFile(dialog.FileName);
+            currentPath = dialog.FileName;
             status.Text = "Opgeslagen in " + dialog.FileName;
         }
         catch (Exception ex)
@@ -275,8 +325,9 @@ public sealed class MainForm : Form
 
         using var dialog = new OpenFileDialog
         {
-            Filter = "Chess Mess bestanden (*.json;*.txt)|*.json;*.txt|Alle bestanden (*.*)|*.*",
-            FileName = "chessmess-data.json"
+            Filter = "Chess Mess bestanden (*.db;*.json;*.txt)|*.db;*.json;*.txt|Alle bestanden (*.*)|*.*",
+            FileName = TournamentService.DatabaseFileName,
+            InitialDirectory = currentPath is null ? AppContext.BaseDirectory : Path.GetDirectoryName(currentPath)
         };
         if (dialog.ShowDialog(this) != DialogResult.OK)
             return;
@@ -284,6 +335,8 @@ public sealed class MainForm : Form
         try
         {
             service.LoadFromFile(dialog.FileName);
+            if (Path.GetExtension(dialog.FileName).Equals(".db", StringComparison.OrdinalIgnoreCase))
+                currentPath = dialog.FileName;
             RefreshData();
             status.Text = "Gegevens geladen uit " + dialog.FileName;
         }

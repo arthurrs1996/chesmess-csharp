@@ -1,6 +1,6 @@
 ﻿# Chess Mess PRO (C#)
 
-Windows desktop tournament manager migrated to .NET 11 WinForms. Application version: **2.0.0**. It uses only .NET framework libraries and `System.Text.Json`.
+Windows desktop tournament manager migrated to .NET 11 WinForms. Application version: **2.0.0**. Tournament data is stored in a SQLite database. JSON is used only to import older save files.
 
 ## Build and run
 
@@ -21,4 +21,6 @@ dotnet test src\Tests\ChessMess.Tests.csproj
 
 ## Save files
 
-Saving writes indented JSON with `clubs`, `participants`, `results`, and `games`. Loading accepts this JSON format, older JSON participant categories stored as numbers, and the original semicolon-delimited text format (`clubs`, `participants`, `results` sections). New saves use JSON.
+Opslaan writes a SQLite database (`.db`) with tables `club`, `participant`, `game`, and `round_result`. The file next to the program, `chessmess.db`, opens automatically at startup. If that file is missing and `chessmess-data.json` or `chessmess-data.txt` is beside the program, it is imported once and saved as `chessmess.db`. Copy that database with the program to hand a tournament on.
+
+Laden still accepts older JSON (`clubs`, `participants`, `results`, `games`, including numeric participant categories) and the original semicolon-delimited text format. Save again to store the imported tournament as SQLite. Category, Solkoff, and Sonneborn-Berger are calculated from age and game scores; they are not columns.

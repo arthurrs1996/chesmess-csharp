@@ -5,6 +5,9 @@ namespace ChessMess.Services;
 
 public sealed class TournamentService
 {
+    public const string DatabaseFileName = "chessmess.db";
+    public static string DefaultDatabasePath => Path.Combine(AppContext.BaseDirectory, DatabaseFileName);
+
     private readonly TournamentState state = new();
     private readonly Roster roster;
     private readonly Scorebook scores;
