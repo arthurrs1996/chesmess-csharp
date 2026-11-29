@@ -1,0 +1,95 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ChessMess.ViewModels"
+        x:Class="ChessMess.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Chess Mess PRO"
+        Width="1200" Height="760"
+        MinWidth="1050" MinHeight="650"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top" Background="{StaticResource CardBrush}">
+      <MenuItem Header="Bestand">
+        <MenuItem Header="Opslaan" Command="{Binding SaveCommand}"/>
+        <MenuItem Header="Laden" Command="{Binding LoadCommand}"/>
+        <Separator/>
+        <MenuItem Header="Afsluiten" Command="{Binding ExitCommand}"/>
+      </MenuItem>
+      <MenuItem Header="Toernooi">
+        <MenuItem Header="Clubs beheren" Command="{Binding ManageClubsCommand}"/>
+        <MenuItem Header="Deelnemers beheren" Command="{Binding ManageParticipantsCommand}"/>
+        <MenuItem Header="Uitslagen huidige ronde" Command="{Binding EnterResultsCommand}"/>
+        <MenuItem Header="Volgende ronde" Command="{Binding AdvanceRoundCommand}"/>
+        <MenuItem Header="Ronde bekijken" Command="{Binding ViewRoundsCommand}"/>
+        <MenuItem Header="Huidige stand" Command="{Binding RefreshStandingsCommand}"/>
+        <MenuItem Header="Clubstand" Command="{Binding ShowClubStandingsCommand}"/>
+      </MenuItem>
+      <MenuItem Header="Help">
+        <MenuItem Header="Gebruikershandleiding" Command="{Binding ShowHelpCommand}"/>
+      </MenuItem>
+    </Menu>
+    <Border DockPanel.Dock="Top" Height="3" Background="{StaticResource GoldBrush}"/>
+    <Border DockPanel.Dock="Top" Background="{StaticResource CardBrush}" Padding="22,14,22,16" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1">
+      <StackPanel Orientation="Horizontal">
+        <Border Width="42" Height="42" CornerRadius="12" Background="{StaticResource InkBrush}" Margin="0,0,14,0">
+          <TextBlock Text="♔" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource GoldBrush}"/>
+        </Border>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="Chess Mess PRO" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+          <TextBlock Text="Toernooibeheer · versie 2.0.0" Classes="muted" Margin="0,2,0,0"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Height="40" Padding="22,0">
+      <TextBlock Text="{Binding Status}" Classes="muted" VerticalAlignment="Center"/>
+    </Border>
+    <Grid ColumnDefinitions="280,*" Margin="18">
+      <Border Classes="card" Margin="0,0,16,0" Padding="12,8">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <TextBlock Text="TOERNOOI" Classes="section"/>
+            <Button Classes="action" Content="Clubs beheren" Command="{Binding ManageClubsCommand}"/>
+            <Button Classes="action" Content="Deelnemers beheren" Command="{Binding ManageParticipantsCommand}"/>
+            <Border Classes="rule"/>
+            <TextBlock Text="BESTAND" Classes="section"/>
+            <Button Classes="action" Content="Toernooi opslaan" Command="{Binding SaveCommand}"/>
+            <Button Classes="action" Content="Toernooi laden" Command="{Binding LoadCommand}"/>
+            <Border Classes="rule"/>
+            <TextBlock Text="RONDE" Classes="section"/>
+            <Button Classes="action" Content="Uitslagen huidige ronde" Command="{Binding EnterResultsCommand}"/>
+            <Button Classes="action" Content="Volgende ronde" Command="{Binding AdvanceRoundCommand}"/>
+            <Button Classes="action" Content="Huidige stand" Command="{Binding RefreshStandingsCommand}"/>
+            <Button Classes="action" Content="Clubstand" Command="{Binding ShowClubStandingsCommand}"/>
+            <Button Classes="action" Content="Ronde bekijken" Command="{Binding ViewRoundsCommand}"/>
+            <Border Classes="rule"/>
+            <Button Classes="action" Content="Help" Command="{Binding ShowHelpCommand}"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <Border Grid.Column="1" Classes="card" Padding="18,16">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Huidige stand" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}"/>
+              <TextBlock Text="{Binding RoundStatus}" Classes="muted" Margin="0,4,0,0"/>
+            </StackPanel>
+            <Button Grid.Column="1" Classes="primary" Content="{Binding NextRoundText}" IsEnabled="{Binding NextRoundEnabled}" Command="{Binding AdvanceRoundCommand}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+          </Grid>
+          <TableView ItemsSource="{Binding Standings}">
+            <TableView.Columns>
+              <TableViewColumn Header="#" Binding="{Binding Rank}" Width="48" x:DataType="vm:StandingRow"/>
+              <TableViewColumn Header="Naam" Binding="{Binding Name}" Width="*" x:DataType="vm:StandingRow"/>
+              <TableViewColumn Header="Club" Binding="{Binding Club}" Width="*" x:DataType="vm:StandingRow"/>
+              <TableViewColumn Header="Cat." Binding="{Binding Category}" Width="56" x:DataType="vm:StandingRow"/>
+              <TableViewColumn Header="Nr." Binding="{Binding Number}" Width="56" x:DataType="vm:StandingRow"/>
+              <TableViewColumn Header="Partijen" Binding="{Binding Games}" Width="80" x:DataType="vm:StandingRow"/>
+              <TableViewColumn Header="Totaal" Binding="{Binding Score}" Width="72" x:DataType="vm:StandingRow"/>
+              <TableViewColumn Header="Solkoff" Binding="{Binding Solkoff}" Width="80" x:DataType="vm:StandingRow"/>
+              <TableViewColumn Header="Sonneborn-Berger" Binding="{Binding SonnebornBerger}" Width="160" x:DataType="vm:StandingRow"/>
+            </TableView.Columns>
+          </TableView>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>

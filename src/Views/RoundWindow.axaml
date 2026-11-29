@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ChessMess.ViewModels"
+        x:Class="ChessMess.Views.RoundWindow"
+        x:DataType="vm:RoundViewModel"
+        Title="{Binding Title}"
+        Width="920" Height="590"
+        MinWidth="760" MinHeight="450"
+        WindowStartupLocation="CenterOwner">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Classes="toolbar">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Totals}" Classes="muted" TextWrapping="Wrap" Margin="0,10,0,0"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="Score speler 1 - speler 2:" VerticalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+          <ComboBox Width="130" ItemsSource="{Binding Scores}" SelectedIndex="{Binding ScoreIndex}"/>
+          <Button Classes="primary" Content="{Binding SaveText}" IsEnabled="{Binding SaveEnabled}" Command="{Binding SaveScoreCommand}"/>
+          <Button Content="Sluiten" Command="{Binding CloseCommand}"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border Margin="16,16,16,0" Classes="card" Padding="8">
+      <TableView ItemsSource="{Binding Games}" SelectedItem="{Binding SelectedGame}">
+        <TableView.Columns>
+          <TableViewColumn Header="Tafel" Binding="{Binding Table}" Width="70" x:DataType="vm:GameRow"/>
+          <TableViewColumn Header="Speler 1" Binding="{Binding PlayerOne}" Width="*" x:DataType="vm:GameRow"/>
+          <TableViewColumn Header="Score 1" Binding="{Binding ScoreOne}" Width="80" x:DataType="vm:GameRow"/>
+          <TableViewColumn Header="Score 2" Binding="{Binding ScoreTwo}" Width="80" x:DataType="vm:GameRow"/>
+          <TableViewColumn Header="Speler 2" Binding="{Binding PlayerTwo}" Width="*" x:DataType="vm:GameRow"/>
+        </TableView.Columns>
+      </TableView>
+    </Border>
+  </DockPanel>
+</Window>

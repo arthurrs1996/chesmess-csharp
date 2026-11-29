@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ChessMess.Views.MessageWindow"
+        SizeToContent="WidthAndHeight"
+        MinWidth="360"
+        MaxWidth="560"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="22,18,22,16" Spacing="16">
+    <TextBlock x:Name="Body" TextWrapping="Wrap" MaxWidth="520" Foreground="{StaticResource InkBrush}"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button x:Name="NoButton" Content="Nee" MinWidth="88" IsVisible="False" Click="OnNo"/>
+      <Button x:Name="YesButton" Classes="primary" Content="Ja" MinWidth="88" IsVisible="False" Click="OnYes"/>
+      <Button x:Name="OkButton" Classes="primary" Content="OK" MinWidth="88" Click="OnOk"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

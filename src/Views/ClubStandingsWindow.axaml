@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ChessMess.ViewModels"
+        x:Class="ChessMess.Views.ClubStandingsWindow"
+        x:DataType="vm:ClubStandingsViewModel"
+        Title="Clubstand"
+        Width="650" Height="440"
+        WindowStartupLocation="CenterOwner">
+  <Border Margin="16" Classes="card" Padding="8">
+    <TableView ItemsSource="{Binding Standings}">
+      <TableView.Columns>
+        <TableViewColumn Header="Positie" Binding="{Binding Rank}" Width="80" x:DataType="vm:ClubStandingRow"/>
+        <TableViewColumn Header="Club" Binding="{Binding Name}" Width="*" x:DataType="vm:ClubStandingRow"/>
+        <TableViewColumn Header="Deelnemers" Binding="{Binding Participants}" Width="120" x:DataType="vm:ClubStandingRow"/>
+        <TableViewColumn Header="Totaalscore" Binding="{Binding Score}" Width="120" x:DataType="vm:ClubStandingRow"/>
+      </TableView.Columns>
+    </TableView>
+  </Border>
+</Window>

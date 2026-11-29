@@ -1,0 +1,93 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ChessMess.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <SolidColorBrush x:Key="PageBrush" Color="#F3F0E8"/>
+    <SolidColorBrush x:Key="InkBrush" Color="#1B2A24"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#2C6B4A"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#23563C"/>
+    <SolidColorBrush x:Key="GoldBrush" Color="#C6A15B"/>
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFEFB"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="#6E675F"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#E4DDD2"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#E7F3EC"/>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Background" Value="{StaticResource PageBrush}"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="MinHeight" Value="34"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+      <Setter Property="Background" Value="{StaticResource AccentHoverBrush}"/>
+    </Style>
+    <Style Selector="Button.primary:disabled">
+      <Setter Property="Background" Value="#D5DDD8"/>
+      <Setter Property="Foreground" Value="#8C938F"/>
+    </Style>
+    <Style Selector="Button.action">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="Margin" Value="0,1"/>
+    </Style>
+    <Style Selector="Button.action:pointerover">
+      <Setter Property="Background" Value="{StaticResource HoverBrush}"/>
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{StaticResource CardBrush}"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BoxShadow" Value="0 8 24 0 #12000000"/>
+      <Setter Property="Padding" Value="16"/>
+    </Style>
+    <Style Selector="Border.toolbar">
+      <Setter Property="Background" Value="{StaticResource CardBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+      <Setter Property="BorderThickness" Value="0,1,0,0"/>
+      <Setter Property="Padding" Value="16,12"/>
+    </Style>
+    <Style Selector="Border.rule">
+      <Setter Property="Height" Value="1"/>
+      <Setter Property="Background" Value="{StaticResource LineBrush}"/>
+      <Setter Property="Margin" Value="8,8"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+      <Setter Property="LetterSpacing" Value="1.1"/>
+      <Setter Property="Margin" Value="8,10,8,4"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="36"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="MinHeight" Value="36"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="NumericUpDown">
+      <Setter Property="MinHeight" Value="36"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+  </Application.Styles>
+</Application>

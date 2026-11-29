@@ -1,6 +1,6 @@
 ﻿# Chess Mess PRO (C#)
 
-Windows desktop tournament manager migrated to .NET 11 WinForms. Application version: **2.0.0**. Tournament data is stored in a SQLite database. JSON is used only to import older save files.
+Cross-platform desktop tournament manager built with Avalonia on .NET 11. Application version: **2.0.0**. Tournament data is stored in a SQLite database. JSON is used only to import older save files.
 
 ## Build and run
 
@@ -9,7 +9,7 @@ dotnet build ChessMess.sln
 dotnet run --project src\ChessMess.csproj
 ```
 
-The WinForms project targets `net11.0-windows`. `src/global.json` selects the .NET 11 SDK.
+The app targets `net11.0` and runs on Windows, macOS, and Linux. `src/global.json` selects the .NET 11 SDK. Tournament rules live in `src/ChessMess.Core`.
 
 ## Tests
 

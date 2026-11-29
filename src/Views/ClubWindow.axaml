@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ChessMess.ViewModels"
+        x:Class="ChessMess.Views.ClubWindow"
+        x:DataType="vm:ClubViewModel"
+        Title="Clubs beheren"
+        Width="650" Height="470"
+        WindowStartupLocation="CenterOwner">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Classes="toolbar">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Classes="primary" Content="Club toevoegen" Command="{Binding AddCommand}"/>
+          <Button Content="Naam wijzigen" Command="{Binding RenameCommand}"/>
+          <Button Content="Verwijderen" Command="{Binding DeleteCommand}"/>
+        </StackPanel>
+        <Button Grid.Column="1" Content="Sluiten" Command="{Binding CloseCommand}"/>
+      </Grid>
+    </Border>
+    <Border Margin="16" Classes="card" Padding="8">
+      <TableView ItemsSource="{Binding Clubs}" SelectedItem="{Binding Selected}">
+        <TableView.Columns>
+          <TableViewColumn Header="ID" Binding="{Binding Id}" Width="60" x:DataType="vm:ClubRow"/>
+          <TableViewColumn Header="Club" Binding="{Binding Name}" Width="*" x:DataType="vm:ClubRow"/>
+          <TableViewColumn Header="Deelnemers" Binding="{Binding Count}" Width="120" x:DataType="vm:ClubRow"/>
+        </TableView.Columns>
+      </TableView>
+    </Border>
+  </DockPanel>
+</Window>

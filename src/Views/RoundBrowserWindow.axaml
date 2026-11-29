@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ChessMess.ViewModels"
+        x:Class="ChessMess.Views.RoundBrowserWindow"
+        x:DataType="vm:RoundBrowserViewModel"
+        Title="Ronde bekijken"
+        Width="900" Height="600"
+        MinWidth="760" MinHeight="450"
+        WindowStartupLocation="CenterOwner">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="16,12">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBlock Text="Ronde" VerticalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+        <ComboBox Width="88" ItemsSource="{Binding Rounds}" SelectedItem="{Binding SelectedRound}"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="toolbar">
+      <Button Classes="primary" Content="Uitslagen wijzigen" Command="{Binding EditCommand}" HorizontalAlignment="Left"/>
+    </Border>
+    <Border Margin="16" Classes="card" Padding="8">
+      <TableView ItemsSource="{Binding Games}">
+        <TableView.Columns>
+          <TableViewColumn Header="Tafel" Binding="{Binding Table}" Width="70" x:DataType="vm:GameRow"/>
+          <TableViewColumn Header="Speler 1" Binding="{Binding PlayerOne}" Width="*" x:DataType="vm:GameRow"/>
+          <TableViewColumn Header="Score 1" Binding="{Binding ScoreOne}" Width="80" x:DataType="vm:GameRow"/>
+          <TableViewColumn Header="Score 2" Binding="{Binding ScoreTwo}" Width="80" x:DataType="vm:GameRow"/>
+          <TableViewColumn Header="Speler 2" Binding="{Binding PlayerTwo}" Width="*" x:DataType="vm:GameRow"/>
+        </TableView.Columns>
+      </TableView>
+    </Border>
+  </DockPanel>
+</Window>

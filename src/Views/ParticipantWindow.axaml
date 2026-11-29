@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ChessMess.ViewModels"
+        x:Class="ChessMess.Views.ParticipantWindow"
+        x:DataType="vm:ParticipantViewModel"
+        Title="Deelnemers beheren"
+        Width="960" Height="540"
+        WindowStartupLocation="CenterOwner">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Classes="toolbar">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Classes="primary" Content="Deelnemer toevoegen" Command="{Binding AddCommand}"/>
+          <Button Content="Wijzigen" Command="{Binding EditCommand}"/>
+          <Button Content="Verwijderen" Command="{Binding DeleteCommand}"/>
+        </StackPanel>
+        <Button Grid.Column="1" Content="Sluiten" Command="{Binding CloseCommand}"/>
+      </Grid>
+    </Border>
+    <Border Margin="16" Classes="card" Padding="8">
+      <TableView ItemsSource="{Binding Participants}" SelectedItem="{Binding Selected}">
+        <TableView.Columns>
+          <TableViewColumn Header="ID" Binding="{Binding Id}" Width="48" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Naam" Binding="{Binding Name}" Width="*" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Leeftijd" Binding="{Binding Age}" Width="72" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Categorie" Binding="{Binding Category}" Width="80" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Club" Binding="{Binding Club}" Width="*" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Nummer" Binding="{Binding Number}" Width="72" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Partijen" Binding="{Binding Games}" Width="72" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Score" Binding="{Binding Score}" Width="64" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Solkoff" Binding="{Binding Solkoff}" Width="72" x:DataType="vm:ParticipantRow"/>
+          <TableViewColumn Header="Sonneborn-Berger" Binding="{Binding SonnebornBerger}" Width="140" x:DataType="vm:ParticipantRow"/>
+        </TableView.Columns>
+      </TableView>
+    </Border>
+  </DockPanel>
+</Window>

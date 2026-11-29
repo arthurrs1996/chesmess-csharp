@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:ChessMess.Models"
+        xmlns:vm="using:ChessMess.ViewModels"
+        x:Class="ChessMess.Views.ParticipantEditWindow"
+        x:DataType="vm:ParticipantEditViewModel"
+        Title="{Binding Title}"
+        Width="440" Height="320"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="20,16,20,16" ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+    <TextBlock Text="Naam" VerticalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+    <TextBox Grid.Column="1" Text="{Binding Name}" Margin="0,6"/>
+    <TextBlock Grid.Row="1" Text="Club" VerticalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+    <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,6" HorizontalAlignment="Stretch" ItemsSource="{Binding Clubs}" SelectedItem="{Binding SelectedClub}">
+      <ComboBox.ItemTemplate>
+        <DataTemplate x:DataType="models:Club">
+          <TextBlock Text="{Binding Name}"/>
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+    <TextBlock Grid.Row="2" Text="Leeftijd (0-18)" VerticalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+    <NumericUpDown Grid.Row="2" Grid.Column="1" Margin="0,6" Width="120" HorizontalAlignment="Left" Minimum="0" Maximum="18" Increment="1" FormatString="0" Value="{Binding Age}"/>
+    <TextBlock Grid.Row="3" Text="Categorie" VerticalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+    <Border Grid.Row="3" Grid.Column="1" Background="#E7F3EC" CornerRadius="8" Padding="12,4" HorizontalAlignment="Left" Margin="0,6">
+      <TextBlock Text="{Binding Category}" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+    </Border>
+    <TextBlock Grid.Row="4" Text="Nummer" VerticalAlignment="Center" Foreground="{StaticResource InkBrush}"/>
+    <NumericUpDown Grid.Row="4" Grid.Column="1" Margin="0,6" Width="120" HorizontalAlignment="Left" Minimum="0" Maximum="100000" Increment="1" FormatString="0" Value="{Binding Number}"/>
+    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,16,0,0">
+      <Button Content="Annuleren" Command="{Binding CancelCommand}"/>
+      <Button Classes="primary" Content="Opslaan" Command="{Binding SaveCommand}"/>
+    </StackPanel>
+  </Grid>
+</Window>

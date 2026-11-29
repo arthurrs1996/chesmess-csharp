@@ -1,8 +1,30 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net11.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><EnableWindowsTargeting>true</EnableWindowsTargeting><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><Version>2.0.0</Version><AssemblyName>ChessMess</AssemblyName><RootNamespace>ChessMess</RootNamespace></PropertyGroup>
-  <ItemGroup><Compile Remove="Tests\**\*.cs" /></ItemGroup>
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>2.0.0</Version>
+    <AssemblyName>ChessMess</AssemblyName>
+    <RootNamespace>ChessMess</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+    <Compile Remove="ChessMess.Core\**\*.cs;Tests\**\*.cs" />
+    <EmbeddedResource Remove="ChessMess.Core\**\*;Tests\**\*" />
+    <None Remove="ChessMess.Core\**\*;Tests\**\*" />
+    <AvaloniaResource Remove="ChessMess.Core\**\*;Tests\**\*" />
+    <AvaloniaXaml Remove="ChessMess.Core\**\*;Tests\**\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="ChessMess.Core\ChessMess.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
 </Project>
-

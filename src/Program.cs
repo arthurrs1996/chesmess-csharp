@@ -1,7 +1,15 @@
-﻿namespace ChessMess;
+﻿using Avalonia;
+
+namespace ChessMess;
 
 internal static class Program
 {
     [STAThread]
-    private static void Main() { ApplicationConfiguration.Initialize(); Application.Run(new MainForm()); }
+    public static void Main(string[] args) => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+
+    public static AppBuilder BuildAvaloniaApp()
+        => AppBuilder.Configure<App>()
+            .UsePlatformDetect()
+            .WithInterFont()
+            .LogToTrace();
 }
