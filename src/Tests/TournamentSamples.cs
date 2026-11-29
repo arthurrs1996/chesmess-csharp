@@ -37,6 +37,20 @@ internal static class TournamentSamples
         return service;
     }
 
+    public static TournamentService ThreePlayersWithResults()
+    {
+        var service = new TournamentService();
+        service.AddClub("Club");
+        service.AddParticipant("A", 1, 18, 1);
+        service.AddParticipant("B", 1, 18, 2);
+        service.AddParticipant("C", 1, 18, 3);
+        service.GenerateRound(1);
+        service.RecordGameScore(1, 1, 1, 2, 1, 0);
+        service.RecordGameScore(1, 1, 1, 3, 0.5, 0.5);
+        service.RecordGameScore(1, 1, 2, 3, 0.5, 0.5);
+        return service;
+    }
+
     public static TournamentService NinePlayers()
     {
         var service = new TournamentService();
