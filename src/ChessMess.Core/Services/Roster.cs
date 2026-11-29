@@ -8,13 +8,19 @@ internal sealed class Roster
 
     public Roster(TournamentState state) => this.state = state;
 
-    public void AddClub(string name) =>
-        state.Clubs.Add(new Club(state.NextClubId++, RequireName(name, "Club name")));
+    public void AddClub(string name)
+    {
+        name = RequireName(name, "Club name");
+        RequireUniqueClubName(name);
+        state.Clubs.Add(new Club(state.NextClubId++, name));
+    }
 
     public void UpdateClub(int id, string name)
     {
         var club = FindClub(id) ?? throw new ArgumentException($"Club not found: {id}");
-        club.Name = RequireName(name, "Club name");
+        name = RequireName(name, "Club name");
+        RequireUniqueClubName(name, id);
+        club.Name = name;
     }
 
     public void RemoveClub(int id)
@@ -71,6 +77,12 @@ internal sealed class Roster
     private Club? FindClub(int id) => state.Clubs.FirstOrDefault(club => club.Id == id);
 
     private Participant? FindParticipant(int id) => state.Participants.FirstOrDefault(participant => participant.Id == id);
+
+    private void RequireUniqueClubName(string name, int? exceptId = null)
+    {
+        if (state.Clubs.Any(club => club.Id != exceptId && club.Name.Trim().Equals(name, StringComparison.OrdinalIgnoreCase)))
+            throw new ArgumentException($"Er bestaat al een club met de naam \"{name}\".");
+    }
 
     private static string RequireName(string name, string field) =>
         string.IsNullOrWhiteSpace(name) ? throw new ArgumentException($"{field} cannot be empty.") : name.Trim();

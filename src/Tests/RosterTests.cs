@@ -23,6 +23,30 @@ public sealed class RosterTests
     }
 
     [TestMethod]
+    public void AddClub_DuplicateName_Throws()
+    {
+        var service = Club();
+        var error = Assert.ThrowsExactly<ArgumentException>(() => service.AddClub(" north "));
+        Assert.AreEqual("Er bestaat al een club met de naam \"north\".", error.Message);
+    }
+
+    [TestMethod]
+    public void UpdateClub_DuplicateName_Throws()
+    {
+        var service = Club();
+        service.AddClub("South");
+        Assert.ThrowsExactly<ArgumentException>(() => service.UpdateClub(2, "NORTH"));
+    }
+
+    [TestMethod]
+    public void UpdateClub_KeepsItsOwnName()
+    {
+        var service = Club();
+        service.UpdateClub(1, "north");
+        Assert.AreEqual("north", service.Clubs[0].Name);
+    }
+
+    [TestMethod]
     public void UpdateClub_RenamesClub()
     {
         var service = Club();
